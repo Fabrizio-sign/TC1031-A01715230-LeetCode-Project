@@ -11,9 +11,21 @@ Este repositorio contiene tres problemas de LeetCode resueltos, uno por cada tip
 
 | # | Problema | Tipo | Dificultad | Código | Solución en LeetCode | Video |
 |---|----------|------|------------|--------|----------------------|-------|
-| 561 | [Array Partition](https://leetcode.com/problems/array-partition/) | Algoritmo de ordenamiento | Easy | [561-array-partition.cpp](561-array-partition.cpp) | [Ver envío](https://leetcode.com/problems/array-partition/submissions/2204189225/) | [Ver video](PEGAR_AQUI_LINK_DEL_VIDEO_561) |
-| 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Estructura lineal (lista ligada) | Easy | [141-linked-list-cycle.cpp](141-linked-list-cycle.cpp) | [Ver envío](https://leetcode.com/problems/linked-list-cycle/submissions/2204190576/) | [Ver video](PEGAR_AQUI_LINK_DEL_VIDEO_141) |
-| 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Estructura no lineal (árbol binario) | Easy | [226-invert-binary-tree.cpp](226-invert-binary-tree.cpp) | [Ver envío](https://leetcode.com/problems/invert-binary-tree/submissions/2204191397/) | [Ver video](PEGAR_AQUI_LINK_DEL_VIDEO_226) |
+| 561 | [Array Partition](https://leetcode.com/problems/array-partition/) | Algoritmo de ordenamiento | Easy | [561-array-partition.cpp](561-array-partition.cpp) | [Ver envío](https://leetcode.com/problems/array-partition/submissions/2204189225/) | [Ver video](https://drive.google.com/file/d/1yN5-lehNiNkkoQq7XAggoHenYiMVu-m7/view?usp=sharing) |
+| 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Estructura lineal (lista ligada) | Easy | [141-linked-list-cycle.cpp](141-linked-list-cycle.cpp) | [Ver envío](https://leetcode.com/problems/linked-list-cycle/submissions/2204190576/) | [Ver video](https://drive.google.com/file/d/1dqSV_NBBGnFM6BfNrCf2EUtv7D6i-SOS/view?usp=sharing) |
+| 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Estructura no lineal (árbol binario) | Easy | [226-invert-binary-tree.cpp](226-invert-binary-tree.cpp) | [Ver envío](https://leetcode.com/problems/invert-binary-tree/submissions/2204191397/) | [Ver video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing) |
+
+---
+
+## Videos
+
+Cada video dura máximo 3 minutos, está alojado en Google Drive y explica el problema, la teoría de la estructura o algoritmo usado, el código y la ejecución en LeetCode con todos los casos de prueba aprobados.
+
+| # | Problema | Tema del video | Enlace |
+|---|----------|----------------|--------|
+| 561 | Array Partition | Algoritmo de ordenamiento (merge sort) | [Ver video](https://drive.google.com/file/d/1yN5-lehNiNkkoQq7XAggoHenYiMVu-m7/view?usp=sharing) |
+| 141 | Linked List Cycle | Estructura lineal (lista ligada) | [Ver video](https://drive.google.com/file/d/1dqSV_NBBGnFM6BfNrCf2EUtv7D6i-SOS/view?usp=sharing) |
+| 226 | Invert Binary Tree | Estructura no lineal (árbol binario) | [Ver video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing) |
 
 ---
 
@@ -82,7 +94,7 @@ public:
 
 **Resultado en LeetCode:** Accepted, 85/85 casos de prueba.
 **Solución enviada:** [Ver envío](https://leetcode.com/problems/array-partition/submissions/2204189225/)
-**Video:** [Ver video](PEGAR_AQUI_LINK_DEL_VIDEO_561)
+**Video:** [Ver video](https://drive.google.com/file/d/1yN5-lehNiNkkoQq7XAggoHenYiMVu-m7/view?usp=sharing)
 
 ---
 
@@ -119,7 +131,7 @@ public:
 
 **Resultado en LeetCode:** Accepted, 29/29 casos de prueba.
 **Solución enviada:** [Ver envío](https://leetcode.com/problems/linked-list-cycle/submissions/2204190576/)
-**Video:** [Ver video](PEGAR_AQUI_LINK_DEL_VIDEO_141)
+**Video:** [Ver video](https://drive.google.com/file/d/1dqSV_NBBGnFM6BfNrCf2EUtv7D6i-SOS/view?usp=sharing)
 
 ---
 
@@ -167,4 +179,38 @@ public:
 
 **Resultado en LeetCode:** Accepted, 77/77 casos de prueba.
 **Solución enviada:** [Ver envío](https://leetcode.com/problems/invert-binary-tree/submissions/2204191397/)
-**Video:** [Ver video](PEGAR_AQUI_LINK_DEL_VIDEO_226)
+**Video:** [Ver video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing)
+
+---
+
+## Competencias y evidencias
+
+### SICT0301: las soluciones pasan todas las pruebas
+
+Cada solución se envió a LeetCode y pasa todos los casos de prueba de la plataforma. En cada video se muestra el Submit con el resultado Accepted.
+
+| Problema | Resultado en LeetCode | Evidencia |
+|----------|-----------------------|-----------|
+| 561. Array Partition | Accepted, 85/85 casos | [Envío](https://leetcode.com/problems/array-partition/submissions/2204189225/) y [video](https://drive.google.com/file/d/1yN5-lehNiNkkoQq7XAggoHenYiMVu-m7/view?usp=sharing) |
+| 141. Linked List Cycle | Accepted, 29/29 casos | [Envío](https://leetcode.com/problems/linked-list-cycle/submissions/2204190576/) y [video](https://drive.google.com/file/d/1dqSV_NBBGnFM6BfNrCf2EUtv7D6i-SOS/view?usp=sharing) |
+| 226. Invert Binary Tree | Accepted, 77/77 casos | [Envío](https://leetcode.com/problems/invert-binary-tree/submissions/2204191397/) y [video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing) |
+
+### SICT0302: algoritmo o estructura adecuados
+
+En cada problema se eligió el algoritmo o la estructura adecuada y se explicó por qué.
+
+| Problema | Algoritmo o estructura elegida | Por qué es adecuada |
+|----------|-------------------------------|---------------------|
+| 561 | Merge sort | Ordenar el arreglo permite emparejar números consecutivos y sumar las posiciones pares. Merge sort garantiza O(n log n) sin importar cómo vengan los datos. |
+| 141 | Lista ligada recorrida con un `unordered_set` auxiliar | La lista ligada es la estructura lineal del problema. El set recuerda los nodos visitados con búsqueda O(1) promedio y detecta el ciclo al repetir un nodo. Tiempo O(n), espacio O(n). |
+| 226 | Árbol binario recorrido por niveles con una cola | El árbol es la estructura no lineal. La cola permite visitar nivel por nivel, intercambiando los hijos de cada nodo una sola vez. Tiempo O(n), espacio O(w). |
+
+### SICT0303: fundamentos teóricos explicados
+
+En cada video se explican los fundamentos teóricos de lo que se usó.
+
+| Tema | Fundamento explicado en el video |
+|------|----------------------------------|
+| Ordenamiento (561) | Divide y vencerás: dividir, ordenar de forma recursiva y mezclar. Complejidad O(n log n) y espacio extra O(n). |
+| Estructura lineal (141) | La lista ligada: nodos con valor y puntero `next`, recorrido en orden. El `unordered_set` como tabla hash auxiliar. Detección de ciclos. |
+| Estructura no lineal (226) | El árbol binario: nodos con hasta dos hijos. La cola FIFO y el recorrido por niveles (BFS). Complejidad O(n) y espacio O(w). |
