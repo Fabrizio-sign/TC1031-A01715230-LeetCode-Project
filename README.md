@@ -13,7 +13,7 @@ Este repositorio contiene tres problemas de LeetCode resueltos, uno por cada tip
 |---|----------|------|------------|--------|----------------------|-------|
 | 561 | [Array Partition](https://leetcode.com/problems/array-partition/) | Algoritmo de ordenamiento | Easy | [561-array-partition.cpp](561-array-partition.cpp) | [Ver envío](https://leetcode.com/problems/array-partition/submissions/2204189225/) | [Ver video](https://drive.google.com/file/d/1yN5-lehNiNkkoQq7XAggoHenYiMVu-m7/view?usp=sharing) |
 | 141 | [Linked List Cycle](https://leetcode.com/problems/linked-list-cycle/) | Estructura lineal (lista ligada) | Easy | [141-linked-list-cycle.cpp](141-linked-list-cycle.cpp) | [Ver envío](https://leetcode.com/problems/linked-list-cycle/submissions/2204190576/) | [Ver video](https://drive.google.com/file/d/1dqSV_NBBGnFM6BfNrCf2EUtv7D6i-SOS/view?usp=sharing) |
-| 226 | [Invert Binary Tree](https://leetcode.com/problems/invert-binary-tree/) | Estructura no lineal (árbol binario) | Easy | [226-invert-binary-tree.cpp](226-invert-binary-tree.cpp) | [Ver envío](https://leetcode.com/problems/invert-binary-tree/submissions/2204191397/) | [Ver video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing) |
+| 102 | [Binary Tree Level Order Traversal](https://leetcode.com/problems/binary-tree-level-order-traversal/) | Estructura no lineal (árbol binario) | Medium | [102-binary-tree-level-order-traversal.cpp](102-binary-tree-level-order-traversal.cpp) | [Ver envío](https://leetcode.com/problems/binary-tree-level-order-traversal/submissions/2208220014/) | [Ver video](https://drive.google.com/file/d/1NdaARbaYaZb0HnN7b-iB4TaSZZ850VMO/view?usp=sharing) |
 
 ---
 
@@ -25,7 +25,7 @@ Cada video dura máximo 3 minutos, está alojado en Google Drive y explica el pr
 |---|----------|----------------|--------|
 | 561 | Array Partition | Algoritmo de ordenamiento (merge sort) | [Ver video](https://drive.google.com/file/d/1yN5-lehNiNkkoQq7XAggoHenYiMVu-m7/view?usp=sharing) |
 | 141 | Linked List Cycle | Estructura lineal (lista ligada) | [Ver video](https://drive.google.com/file/d/1dqSV_NBBGnFM6BfNrCf2EUtv7D6i-SOS/view?usp=sharing) |
-| 226 | Invert Binary Tree | Estructura no lineal (árbol binario) | [Ver video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing) |
+| 102 | Binary Tree Level Order Traversal | Estructura no lineal (árbol binario) | [Ver video](https://drive.google.com/file/d/1NdaARbaYaZb0HnN7b-iB4TaSZZ850VMO/view?usp=sharing) |
 
 ---
 
@@ -135,51 +135,60 @@ public:
 
 ---
 
-## 3. 226. Invert Binary Tree (estructura no lineal)
+## 3. 102. Binary Tree Level Order Traversal (estructura no lineal)
 
-**Enunciado:** dada la raíz (`root`) de un árbol binario, hay que invertirlo, es decir, intercambiar en cada nodo el hijo izquierdo con el derecho, y devolver la raíz.
+**Enunciado:** dada la raíz (`root`) de un árbol binario, hay que devolver los valores de sus nodos recorridos por niveles, de izquierda a derecha y de arriba hacia abajo, agrupados en un vector por cada nivel.
 
-**Idea:** se recorre el árbol por niveles usando una cola. Se mete la raíz a la cola y, mientras la cola tenga nodos, se saca uno, se intercambian sus hijos izquierdo y derecho, y los hijos que existan se meten a la cola para procesarlos después. Al terminar, todos los nodos quedaron intercambiados.
+**Idea:** se recorre el árbol con una cola (BFS). Se mete la raíz a la cola y, mientras la cola tenga nodos, se toma la cantidad de nodos que hay en ese momento: son exactamente los de un nivel. Se sacan uno por uno, se guarda su valor en el vector del nivel y se meten sus hijos a la cola para el siguiente nivel. Al terminar el nivel, su vector se agrega al resultado.
 
-**Ejemplo:** `[2,1,3]` → en el nodo 2 se intercambian el 1 y el 3 → resultado **[2,3,1]**. Con `[]` se devuelve `nullptr`.
+**Ejemplo:** `[3,9,20,null,null,15,7]` → nivel 0: `[3]`, nivel 1: `[9,20]`, nivel 2: `[15,7]` → resultado **[[3],[9,20],[15,7]]**. Con `[]` se devuelve `[]`.
 
 **Complejidad:** tiempo O(n), porque se visita cada nodo una vez. Espacio O(w), donde w es el ancho máximo del árbol, por los nodos que guarda la cola.
 
-**Código:** [226-invert-binary-tree.cpp](226-invert-binary-tree.cpp)
+**Código:** [102-binary-tree-level-order-traversal.cpp](102-binary-tree-level-order-traversal.cpp)
 
 ```cpp
 class Solution {
 public:
-    TreeNode* invertTree(TreeNode* root) {
+    vector<vector<int>> levelOrder(TreeNode* root) {
+        vector<vector<int>> resultado;
+
         if (root == nullptr) {
-            return nullptr;
+            return resultado;
         }
 
         queue<TreeNode*> cola;
         cola.push(root);
 
         while (!cola.empty()) {
-            TreeNode* actual = cola.front();
-            cola.pop();
+            int tam = cola.size();
+            vector<int> nivel;
 
-            swap(actual->left, actual->right);
+            for (int i = 0; i < tam; i++) {
+                TreeNode* actual = cola.front();
+                cola.pop();
 
-            if (actual->left != nullptr) {
-                cola.push(actual->left);
+                nivel.push_back(actual->val);
+
+                if (actual->left != nullptr) {
+                    cola.push(actual->left);
+                }
+                if (actual->right != nullptr) {
+                    cola.push(actual->right);
+                }
             }
-            if (actual->right != nullptr) {
-                cola.push(actual->right);
-            }
+
+            resultado.push_back(nivel);
         }
 
-        return root;
+        return resultado;
     }
 };
 ```
 
-**Resultado en LeetCode:** Accepted, 77/77 casos de prueba.
-**Solución enviada:** [Ver envío](https://leetcode.com/problems/invert-binary-tree/submissions/2204191397/)
-**Video:** [Ver video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing)
+**Resultado en LeetCode:** Accepted, 35/35 casos de prueba.
+**Solución enviada:** [Ver envío](https://leetcode.com/problems/binary-tree-level-order-traversal/submissions/2208220014/)
+**Video:** [Ver video](https://drive.google.com/file/d/1NdaARbaYaZb0HnN7b-iB4TaSZZ850VMO/view?usp=sharing)
 
 ---
 
@@ -193,7 +202,7 @@ Cada solución se envió a LeetCode y pasa todos los casos de prueba de la plata
 |----------|-----------------------|-----------|
 | 561. Array Partition | Accepted, 85/85 casos | [Envío](https://leetcode.com/problems/array-partition/submissions/2204189225/) y [video](https://drive.google.com/file/d/1yN5-lehNiNkkoQq7XAggoHenYiMVu-m7/view?usp=sharing) |
 | 141. Linked List Cycle | Accepted, 29/29 casos | [Envío](https://leetcode.com/problems/linked-list-cycle/submissions/2204190576/) y [video](https://drive.google.com/file/d/1dqSV_NBBGnFM6BfNrCf2EUtv7D6i-SOS/view?usp=sharing) |
-| 226. Invert Binary Tree | Accepted, 77/77 casos | [Envío](https://leetcode.com/problems/invert-binary-tree/submissions/2204191397/) y [video](https://drive.google.com/file/d/1peN2a_IIcCMTrEHPcKS__k07_4yBKcoy/view?usp=sharing) |
+| 102. Binary Tree Level Order Traversal | Accepted, 35/35 casos | [Envío](https://leetcode.com/problems/binary-tree-level-order-traversal/submissions/2208220014/) y [video](https://drive.google.com/file/d/1NdaARbaYaZb0HnN7b-iB4TaSZZ850VMO/view?usp=sharing) |
 
 ### SICT0302: algoritmo o estructura adecuados
 
@@ -203,7 +212,7 @@ En cada problema se eligió el algoritmo o la estructura adecuada y se explicó 
 |----------|-------------------------------|---------------------|
 | 561 | Merge sort | Ordenar el arreglo permite emparejar números consecutivos y sumar las posiciones pares. Merge sort garantiza O(n log n) sin importar cómo vengan los datos. |
 | 141 | Lista ligada recorrida con un `unordered_set` auxiliar | La lista ligada es la estructura lineal del problema. El set recuerda los nodos visitados con búsqueda O(1) promedio y detecta el ciclo al repetir un nodo. Tiempo O(n), espacio O(n). |
-| 226 | Árbol binario recorrido por niveles con una cola | El árbol es la estructura no lineal. La cola permite visitar nivel por nivel, intercambiando los hijos de cada nodo una sola vez. Tiempo O(n), espacio O(w). |
+| 102 | Árbol binario recorrido por niveles con una cola | El árbol es la estructura no lineal. La cola permite visitar nivel por nivel y, como en cada vuelta se procesan justo los nodos de un nivel, se pueden agrupar sus valores. Tiempo O(n), espacio O(w). |
 
 ### SICT0303: fundamentos teóricos explicados
 
@@ -213,4 +222,4 @@ En cada video se explican los fundamentos teóricos de lo que se usó.
 |------|----------------------------------|
 | Ordenamiento (561) | Divide y vencerás: dividir, ordenar de forma recursiva y mezclar. Complejidad O(n log n) y espacio extra O(n). |
 | Estructura lineal (141) | La lista ligada: nodos con valor y puntero `next`, recorrido en orden. El `unordered_set` como tabla hash auxiliar. Detección de ciclos. |
-| Estructura no lineal (226) | El árbol binario: nodos con hasta dos hijos. La cola FIFO y el recorrido por niveles (BFS). Complejidad O(n) y espacio O(w). |
+| Estructura no lineal (102) | El árbol binario: nodos con hasta dos hijos. La cola FIFO y el recorrido por niveles (BFS). Complejidad O(n) y espacio O(w). |
